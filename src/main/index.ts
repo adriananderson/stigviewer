@@ -55,11 +55,21 @@ function buildMenu(): void {
           accelerator: 'CmdOrCtrl+Shift+O',
           click: () => mainWindow?.webContents.send('menu-open-ckl')
         },
+        {
+          label: 'Open Checklist (CKLB)…',
+          accelerator: 'CmdOrCtrl+Alt+O',
+          click: () => mainWindow?.webContents.send('menu-open-cklb')
+        },
         { type: 'separator' },
         {
-          label: 'Save Checklist…',
+          label: 'Save as CKL…',
           accelerator: 'CmdOrCtrl+S',
           click: () => mainWindow?.webContents.send('menu-save-ckl')
+        },
+        {
+          label: 'Save as CKLB…',
+          accelerator: 'CmdOrCtrl+Shift+S',
+          click: () => mainWindow?.webContents.send('menu-save-cklb')
         },
         { type: 'separator' },
         { role: 'quit' }
@@ -140,9 +150,24 @@ ipcMain.handle('dialog:openStig', async () => {
 // IPC: Open CKL checklist
 ipcMain.handle('dialog:openCkl', async () => {
   const result = await dialog.showOpenDialog(mainWindow!, {
-    title: 'Open Checklist',
+    title: 'Open Checklist (CKL)',
     filters: [
-      { name: 'Checklist Files', extensions: ['ckl', 'xml'] },
+      { name: 'CKL Files', extensions: ['ckl', 'xml'] },
+      { name: 'All Files', extensions: ['*'] }
+    ],
+    properties: ['openFile']
+  })
+  if (result.canceled || result.filePaths.length === 0) return null
+  const p = result.filePaths[0]
+  return { path: p, data: readFileSync(p, 'utf-8') }
+})
+
+// IPC: Open CKLB checklist
+ipcMain.handle('dialog:openCklb', async () => {
+  const result = await dialog.showOpenDialog(mainWindow!, {
+    title: 'Open Checklist (CKLB)',
+    filters: [
+      { name: 'CKLB Files', extensions: ['cklb'] },
       { name: 'All Files', extensions: ['*'] }
     ],
     properties: ['openFile']
@@ -155,10 +180,25 @@ ipcMain.handle('dialog:openCkl', async () => {
 // IPC: Save CKL checklist
 ipcMain.handle('dialog:saveCkl', async (_event, { defaultName, content }: { defaultName: string; content: string }) => {
   const result = await dialog.showSaveDialog(mainWindow!, {
-    title: 'Save Checklist',
+    title: 'Save Checklist (CKL)',
     defaultPath: defaultName,
     filters: [
-      { name: 'Checklist Files', extensions: ['ckl'] },
+      { name: 'CKL Files', extensions: ['ckl'] },
+      { name: 'All Files', extensions: ['*'] }
+    ]
+  })
+  if (result.canceled || !result.filePath) return false
+  writeFileSync(result.filePath, content, 'utf-8')
+  return true
+})
+
+// IPC: Save CKLB checklist
+ipcMain.handle('dialog:saveCklb', async (_event, { defaultName, content }: { defaultName: string; content: string }) => {
+  const result = await dialog.showSaveDialog(mainWindow!, {
+    title: 'Save Checklist (CKLB)',
+    defaultPath: defaultName,
+    filters: [
+      { name: 'CKLB Files', extensions: ['cklb'] },
       { name: 'All Files', extensions: ['*'] }
     ]
   })

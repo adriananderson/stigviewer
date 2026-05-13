@@ -4,6 +4,7 @@ import { Checklist } from '../types/stig'
 interface Props {
   onOpenStig: () => void
   onOpenCkl: () => void
+  onOpenCklb: () => void
 }
 
 function ChecklistTab({ checklist, isActive, onClick, onClose }: {
@@ -56,7 +57,7 @@ function ChecklistTab({ checklist, isActive, onClick, onClose }: {
   )
 }
 
-export function Sidebar({ onOpenStig, onOpenCkl }: Props): JSX.Element {
+export function Sidebar({ onOpenStig, onOpenCkl, onOpenCklb }: Props): JSX.Element {
   const { checklists, activeChecklistId, setActiveChecklist, removeChecklist } = useAppStore()
 
   return (
@@ -65,21 +66,30 @@ export function Sidebar({ onOpenStig, onOpenCkl }: Props): JSX.Element {
         <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
           Checklists
         </div>
-        <div className="flex gap-1">
+        <div className="flex flex-col gap-1">
           <button
             onClick={onOpenStig}
-            className="flex-1 px-2 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium rounded transition-colors"
+            className="w-full px-2 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium rounded transition-colors"
             title="Open STIG XML or ZIP"
           >
             + STIG
           </button>
-          <button
-            onClick={onOpenCkl}
-            className="flex-1 px-2 py-1.5 bg-gray-600 hover:bg-gray-500 text-white text-xs font-medium rounded transition-colors"
-            title="Open existing CKL checklist"
-          >
-            + CKL
-          </button>
+          <div className="flex gap-1">
+            <button
+              onClick={onOpenCkl}
+              className="flex-1 px-2 py-1.5 bg-gray-600 hover:bg-gray-500 text-white text-xs font-medium rounded transition-colors"
+              title="Open existing CKL checklist (XML)"
+            >
+              + CKL
+            </button>
+            <button
+              onClick={onOpenCklb}
+              className="flex-1 px-2 py-1.5 bg-gray-600 hover:bg-gray-500 text-white text-xs font-medium rounded transition-colors"
+              title="Open existing CKLB checklist (JSON)"
+            >
+              + CKLB
+            </button>
+          </div>
         </div>
       </div>
 

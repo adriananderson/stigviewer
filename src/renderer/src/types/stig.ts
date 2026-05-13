@@ -75,6 +75,7 @@ export interface Checklist {
   findings: Map<string, ChecklistFinding>
   filePath?: string
   isDirty: boolean
+  _rawCklbData?: unknown // Preserve original CKLB data for round-trip save
 }
 
 export function defaultAsset(): ChecklistAsset {

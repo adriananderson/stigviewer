@@ -1,9 +1,10 @@
 interface Props {
   onOpenStig: () => void
   onOpenCkl: () => void
+  onOpenCklb: () => void
 }
 
-export function WelcomeScreen({ onOpenStig, onOpenCkl }: Props): JSX.Element {
+export function WelcomeScreen({ onOpenStig, onOpenCkl, onOpenCklb }: Props): JSX.Element {
   return (
     <div className="flex-1 flex flex-col items-center justify-center text-center px-8">
       <div className="text-5xl mb-4">🛡️</div>
@@ -25,16 +26,23 @@ export function WelcomeScreen({ onOpenStig, onOpenCkl }: Props): JSX.Element {
           onClick={onOpenCkl}
           className="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors text-sm border border-gray-600"
         >
-          Open Checklist
-          <div className="text-xs text-gray-400 font-normal mt-0.5">.ckl</div>
+          Open CKL
+          <div className="text-xs text-gray-400 font-normal mt-0.5">.ckl (XML)</div>
+        </button>
+        <button
+          onClick={onOpenCklb}
+          className="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors text-sm border border-gray-600"
+        >
+          Open CKLB
+          <div className="text-xs text-gray-400 font-normal mt-0.5">.cklb (JSON)</div>
         </button>
       </div>
 
       <div className="grid grid-cols-3 gap-6 max-w-lg text-left">
         <Feature
           icon="📂"
-          title="XCCDF + CKL"
-          desc="Supports XCCDF XML, STIG ZIPs, and DISA-compatible CKL files"
+          title="XCCDF + CKL/CKLB"
+          desc="Supports XCCDF XML, STIG ZIPs, and DISA-compatible CKL/CKLB files"
         />
         <Feature
           icon="✓"

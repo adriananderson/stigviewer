@@ -1,7 +1,9 @@
 import { Checklist, ChecklistFinding, StigRule, defaultFinding } from '../types/stig'
 
-function esc(s: string): string {
-  return s
+function esc(s: string | undefined | null): string {
+  if (s === undefined || s === null) return ''
+  const str = String(s)
+  return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
