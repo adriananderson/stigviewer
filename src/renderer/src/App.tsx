@@ -5,6 +5,7 @@ import { parseCkl } from './lib/ckl-parser'
 import { parseCklb } from './lib/cklb-parser'
 import { generateCkl } from './lib/ckl-generator'
 import { generateCklb } from './lib/cklb-generator'
+import { platformAPI } from './lib/web-adapter'
 import { Sidebar } from './components/Sidebar'
 import { FilterBar } from './components/FilterBar'
 import { RuleList } from './components/RuleList'
@@ -19,7 +20,7 @@ export function App(): JSX.Element {
   const handleOpenCklb = useCallback(async () => {
     setError(null)
     try {
-      const file = await window.electronAPI.openCklbFile()
+      const file = await platformAPI.openCklbFile()
       if (!file) return
       setLoading(true)
       const checklist = parseCklb(file.data, file.path)
@@ -34,7 +35,7 @@ export function App(): JSX.Element {
   const handleOpenStig = useCallback(async () => {
     setError(null)
     try {
-      const files = await window.electronAPI.openStigFiles()
+      const files = await platformAPI.openStigFiles()
       if (!files) return
       setLoading(true)
       for (const file of files) {
@@ -55,7 +56,7 @@ export function App(): JSX.Element {
   const handleOpenCkl = useCallback(async () => {
     setError(null)
     try {
-      const file = await window.electronAPI.openCklFile()
+      const file = await platformAPI.openCklFile()
       if (!file) return
       setLoading(true)
 
@@ -85,7 +86,7 @@ export function App(): JSX.Element {
         cl.filePath && cl.filePath.endsWith('.ckl')
           ? cl.filePath.split(/[\\/]/).pop()!
           : `${cl.benchmark.id}_V${cl.benchmark.version}R${cl.benchmark.release}_${cl.asset.hostName || 'checklist'}.ckl`
-      const saved = await window.electronAPI.saveCklFile(defaultName, content)
+      const saved = await platformAPI.saveCklFile(defaultName, content)
       if (saved) {
         markChecklistSaved(cl.id, defaultName)
       }
@@ -105,7 +106,7 @@ export function App(): JSX.Element {
         cl.filePath && cl.filePath.endsWith('.cklb')
           ? cl.filePath.split(/[\\/]/).pop()!
           : `${cl.benchmark.id}_V${cl.benchmark.version}R${cl.benchmark.release}_${cl.asset.hostName || 'checklist'}.cklb`
-      const saved = await window.electronAPI.saveCklbFile(defaultName, content)
+      const saved = await platformAPI.saveCklbFile(defaultName, content)
       if (saved) {
         markChecklistSaved(cl.id, defaultName)
       }
@@ -116,11 +117,11 @@ export function App(): JSX.Element {
 
   // Wire up menu events
   useEffect(() => {
-    const unsub1 = window.electronAPI.onMenuOpenStig(handleOpenStig)
-    const unsub2 = window.electronAPI.onMenuOpenCkl(handleOpenCkl)
-    const unsub3 = window.electronAPI.onMenuOpenCklb(handleOpenCklb)
-    const unsub4 = window.electronAPI.onMenuSaveCkl(handleSaveCkl)
-    const unsub5 = window.electronAPI.onMenuSaveCklb(handleSaveCklb)
+    const unsub1 = platformAPI.onMenuOpenStig(handleOpenStig)
+    const unsub2 = platformAPI.onMenuOpenCkl(handleOpenCkl)
+    const unsub3 = platformAPI.onMenuOpenCklb(handleOpenCklb)
+    const unsub4 = platformAPI.onMenuSaveCkl(handleSaveCkl)
+    const unsub5 = platformAPI.onMenuSaveCklb(handleSaveCklb)
     return () => {
       unsub1()
       unsub2()
